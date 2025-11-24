@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سیستم جامع انتخاب واحد</title>
+    <style>
+        body{
+            margin:0;
+            font-family: sans-serif;
+            background:#e8f8ec;
+        }
+        .container{
+            width:100%;
+            height:100vh;
+            display:flex;
+        }
+        .left{
+            flex:1;
+            background:#daf5dd;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+        .left img{
+            width:70%;
+            max-width:400px;
+        }
+        .feature-box{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+            height:40px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#104d23;
+        }
+
+        .right{
+            flex:1;
+            background:#f7fff8;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .title{
+            font-size:30px;
+            font-weight:bold;
+            margin-bottom:20px;
+            color:#0f381b;
+        }
+
+        input{
+            width:280px;
+            padding:12px;
+            border:1px solid #cce3d3;
+            border-radius:8px;
+            outline:none;
+            margin-bottom:12px;
+            font-size:16px;
+        }
+
+        button{
+            width:300px;
+            padding:12px;
+            background:#2b7a4b;
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:18px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+        button:hover{
+            background:#256b42;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- بخش چپ -->
+    <div class="left">
+        <img src="A_2D_digital_illustration_in_a_flat_design_style_d.png">
+        
+        <div class="feature-box" id="featureText">
+            انتخاب واحد سریع و بدون صف
+        </div>
+    </div>
+
+    <!-- بخش راست -->
+    <div class="right">
+        <div class="title">سیستم جامع انتخاب واحد</div>
+
+        <input type="text" placeholder="نام کاربری">
+        <input type="password" placeholder="رمز عبور">
+
+        <button>ورود به سامانه</button>
+    </div>
+
+</div>
+
+<script>
+    const features = [
+        "انتخاب واحد سریع و بدون صف",
+        "مدیریت آسان درس‌ها و برنامه هفتگی",
+        "کاملا آنلاین و همیشه در دسترس"
+    ];
+
+    let index = 0;
+    const featureText = document.getElementById("featureText");
+
+    setInterval(() => {
+        index = (index + 1) % features.length;
+        featureText.style.opacity = 0;
+
+        setTimeout(() => {
+            featureText.textContent = features[index];
+            featureText.style.opacity = 1;
+        }, 300);
+
+    }, 2500);
+</script>
+
+</body>
+</html>
